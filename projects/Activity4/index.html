@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marlou Lecera - Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1d3a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .profile {
+      text-align: center;
+      background: rgba(26, 29, 58, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 3rem 2rem;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+      border: 2px solid #3b82f6;
+      width: 100%;
+      max-width: 450px;
+      transform: translateY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .profile:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 70px rgba(96, 165, 250, 0.5);
+      border-color: #60a5fa;
+    }
+
+    .profile-header {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #3b82f6;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(96, 165, 250, 0.7);
+      border-color: #60a5fa;
+    }
+
+    h1 {
+      color: #60a5fa;
+      font-size: 2rem;
+      margin: 1rem 0 0.5rem;
+      font-weight: 700;
+    }
+
+    .role {
+      color: #93c5fd;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 12px 30px;
+      border: 2px solid #60a5fa;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(96, 165, 250, 0.6);
+      border-color: #93c5fd;
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    #info {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      border-radius: 15px;
+      border: 2px solid #3b82f6;
+      color: #e0e7ff;
+      line-height: 1.8;
+      font-size: 1rem;
+      box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .social-links {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      border: 2px solid #60a5fa;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(96, 165, 250, 0.6);
+      border-color: #93c5fd;
+    }
+
+    @media (max-width: 480px) {
+      .profile {
+        padding: 2rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .role {
+        font-size: 1rem;
+      }
+
+      .profile img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="profile">
+    <div class="profile-header">
+      <img src="../../pic/profile.png" alt="Marlou Lecera">
+    </div>
+    <h1>Marlou Lecera</h1>
+    <p class="role">Front-End Web Developer</p>
+
+    <button id="btn-aboutme">About Me</button>
+
+    <div id="info" class="hide">
+      <p>💻 Passionate front-end web developer with 5+ years of experience. I specialize in creating responsive, user-friendly, and performance-optimized web applications. Building responsive and user-friendly websites for various clients using HTML5, CSS3, JavaScript, Laravel, Bootstrap, PHP, and MySQL.</p>
+    </div>
+
+    <div class="social-links">
+      <div class="social-icon" title="Facebook">📱</div>
+      <div class="social-icon" title="LinkedIn">💼</div>
+      <div class="social-icon" title="Email">✉️</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn-aboutme").addEventListener("click", function() {
+      const info = document.getElementById("info");
+      const btn = document.getElementById("btn-aboutme");
+      
+      info.classList.toggle("hide");
+      
+      if (info.classList.contains("hide")) {
+        btn.textContent = "About Me";
+      } else {
+        btn.textContent = "Hide Info";
+      }
+    });
+  </script>
+</body>
+</html>

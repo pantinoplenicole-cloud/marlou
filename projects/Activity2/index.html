@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>My Profile - Marlou Lecera</title>
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <img src="../../pic/profile.png" alt="Marlou Lecera">
+    <h1>Marlou Lecera</h1>
+    <p>Front-End Web Developer</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('contact')">Contact</button>
+  </nav>
+
+  <!-- Main -->
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <h2>Info</h2>
+      <p><strong>Status:</strong> Professional Developer</p>
+      <p><strong>Location:</strong> 📍 Davao del Sur, Philippines</p>
+      <p><strong>Experience:</strong> 5+ Years</p>
+    </aside>
+
+    <!-- Sections -->
+    <section id="home" class="content-section active">
+      <h2>Hello</h2>
+      <p>I am Marlou Lecera, a passionate front-end web developer specializing in creating responsive, user-friendly, and performance-optimized web applications. I enjoy turning complex ideas into clean, modern designs.</p>
+     
+      <h3>Skills</h3>
+      <div class="skills">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Laravel</span>
+        <span class="skill">Bootstrap</span>
+        <span class="skill">PHP</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">Git</span>
+      </div>
+
+      <p class="quote">"Crafting responsive and interactive web experiences with dedication and creativity."</p>
+    </section>
+
+    <section id="about" class="content-section">
+      <h2>About Me</h2>
+      <p>
+         I am a Front-End Web Developer with over 5 years of experience building responsive and user-friendly websites. Currently open to opportunities where I can contribute my skills and continue growing professionally.
+      </p>
+
+      <h3>Education</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Institution</th>
+            <th>Degree</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Davao del Sur State College</td>
+            <td>Diploma in Information Technology</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact" class="content-section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:marloulecera@gmail.com">marloulecera@gmail.com</a></p>
+      <p>Location: Davao del Sur, Philippines</p>
+      <p>Availability: Open to opportunities</p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Marlou Lecera | 
+      <a href="#">LinkedIn</a> | 
+      <a href="#">GitHub</a> |
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+</body>
+</html>

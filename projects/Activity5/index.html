@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlou Lecera - Dark Mode Toggle</title>
+<style>
+  
+  body {
+    background-color: #1a1d3a;
+    color: #93c5fd;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  .image-container img {
+    max-width: 300px;
+    height: auto;
+    border: 3px solid #3b82f6;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+  }
+
+ 
+  .dark-mode {
+    background-color: #0a0e27;
+    color: #60a5fa;
+  }
+
+  .dark-mode .image-container img {
+    border-color: #60a5fa;
+    box-shadow: 0 5px 20px rgba(96, 165, 250, 0.7);
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 2px solid #60a5fa;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(96, 165, 250, 0.6);
+    border-color: #93c5fd;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #60a5fa;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #93c5fd;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .image-container img {
+      max-width: 250px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 15px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+
+    .image-container img {
+      max-width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+
+<body>
+<h1>Marlou Lecera</h1>
+<p>Front-End Web Developer | Light and Dark Mode Toggle</p>
+<div class="image-container">
+  <img src="../../pic/profile.png" alt="Marlou Lecera">
+</div>
+
+<button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+  }
+</script>
+</body>
+
+</html>

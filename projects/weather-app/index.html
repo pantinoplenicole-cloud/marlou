@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | Marlou Lecera</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .weather-info {
+            display: none;
+            text-align: center;
+            animation: slideUp 0.5s ease;
+        }
+
+        .weather-info.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .location {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .weather-icon {
+            font-size: 5rem;
+            margin: 1rem 0;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        .description {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            text-transform: capitalize;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .detail-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .detail-item i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .error-message {
+            display: none;
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .suggested-cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .city-chip {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .city-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .weather-card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .temperature {
+                font-size: 3rem;
+            }
+
+            .weather-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card">
+            <h1>
+                <i class="fas fa-cloud-sun"></i>
+                Weather App
+            </h1>
+
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name..." onkeypress="handleKeyPress(event)">
+                <button onclick="getWeather()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">City not found. Please try again.</span>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 1rem; color: #666;">Loading weather data...</p>
+            </div>
+
+            <div class="weather-info" id="weatherInfo">
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="cityName">Manila</span>
+                </div>
+
+                <div class="weather-icon" id="weatherIcon">
+                    <i class="fas fa-sun"></i>
+                </div>
+
+                <div class="temperature" id="temperature">30°C</div>
+                <div class="description" id="description">Clear Sky</div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-label">Wind Speed</div>
+                        <div class="detail-value" id="windSpeed">15 km/h</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <div class="detail-label">Humidity</div>
+                        <div class="detail-value" id="humidity">65%</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-eye"></i>
+                        <div class="detail-label">Visibility</div>
+                        <div class="detail-value" id="visibility">10 km</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <div class="detail-label">Pressure</div>
+                        <div class="detail-value" id="pressure">1013 hPa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggested-cities">
+                <button class="city-chip" onclick="searchCity('Manila')">Manila</button>
+                <button class="city-chip" onclick="searchCity('Cebu')">Cebu</button>
+                <button class="city-chip" onclick="searchCity('Davao')">Davao</button>
+                <button class="city-chip" onclick="searchCity('Tokyo')">Tokyo</button>
+                <button class="city-chip" onclick="searchCity('New York')">New York</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Using OpenWeatherMap API (You'll need to get your own API key)
+        // For demo purposes, using mock data
+        const API_KEY = 'demo'; // Replace with your actual API key from openweathermap.org
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                getWeather();
+            }
+        }
+
+        function searchCity(cityName) {
+            document.getElementById('cityInput').value = cityName;
+            getWeather();
+        }
+
+        async function getWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            
+            if (!city) {
+                showError('Please enter a city name');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+            hideWeatherInfo();
+
+            // Simulate API call with mock data
+            setTimeout(() => {
+                const mockData = getMockWeatherData(city);
+                
+                if (mockData.error) {
+                    showError(mockData.error);
+                    showLoading(false);
+                } else {
+                    displayWeather(mockData);
+                    showLoading(false);
+                    showWeatherInfo();
+                }
+            }, 1000);
+
+            // Uncomment below to use real API (requires API key)
+            /*
+            try {
+                const response = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+                );
+                
+                if (!response.ok) {
+                    throw new Error('City not found');
+                }
+                
+                const data = await response.json();
+                displayWeather(data);
+                showWeatherInfo();
+            } catch (error) {
+                showError('City not found. Please try again.');
+            } finally {
+                showLoading(false);
+            }
+            */
+        }
+
+        function getMockWeatherData(city) {
+            const weatherData = {
+                'manila': {
+                    name: 'Manila',
+                    temp: 32,
+                    description: 'partly cloudy',
+                    icon: 'cloud-sun',
+                    wind: 18,
+                    humidity: 75,
+                    visibility: 8,
+                    pressure: 1010
+                },
+                'cebu': {
+                    name: 'Cebu',
+                    temp: 30,
+                    description: 'sunny',
+                    icon: 'sun',
+                    wind: 12,
+                    humidity: 70,
+                    visibility: 10,
+                    pressure: 1012
+                },
+                'davao': {
+                    name: 'Davao',
+                    temp: 28,
+                    description: 'light rain',
+                    icon: 'cloud-rain',
+                    wind: 15,
+                    humidity: 85,
+                    visibility: 7,
+                    pressure: 1008
+                },
+                'tokyo': {
+                    name: 'Tokyo',
+                    temp: 22,
+                    description: 'clear sky',
+                    icon: 'sun',
+                    wind: 10,
+                    humidity: 60,
+                    visibility: 10,
+                    pressure: 1015
+                },
+                'new york': {
+                    name: 'New York',
+                    temp: 18,
+                    description: 'cloudy',
+                    icon: 'cloud',
+                    wind: 20,
+                    humidity: 55,
+                    visibility: 9,
+                    pressure: 1013
+                }
+            };
+
+            const data = weatherData[city.toLowerCase()];
+            
+            if (!data) {
+                return { error: 'City not found. Try: Manila, Cebu, Davao, Tokyo, or New York' };
+            }
+
+            return data;
+        }
+
+        function displayWeather(data) {
+            document.getElementById('cityName').textContent = data.name;
+            document.getElementById('temperature').textContent = `${Math.round(data.temp)}°C`;
+            document.getElementById('description').textContent = data.description;
+            document.getElementById('windSpeed').textContent = `${data.wind} km/h`;
+            document.getElementById('humidity').textContent = `${data.humidity}%`;
+            document.getElementById('visibility').textContent = `${data.visibility} km`;
+            document.getElementById('pressure').textContent = `${data.pressure} hPa`;
+
+            // Update weather icon
+            const iconElement = document.getElementById('weatherIcon');
+            iconElement.innerHTML = `<i class="fas fa-${data.icon}"></i>`;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('show', show);
+        }
+
+        function showWeatherInfo() {
+            document.getElementById('weatherInfo').classList.add('show');
+        }
+
+        function hideWeatherInfo() {
+            document.getElementById('weatherInfo').classList.remove('show');
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').classList.remove('show');
+        }
+
+        // Load Manila weather on page load
+        window.addEventListener('load', () => {
+            document.getElementById('cityInput').value = 'Manila';
+            getWeather();
+        });
+    </script>
+</body>
+</html>
